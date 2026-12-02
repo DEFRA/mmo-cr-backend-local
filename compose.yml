@@ -15,6 +15,7 @@ include:
   - path: mmo-cr-authentication-service/compose.yml
   - path: mmo-cr-reference-data-service/compose.yml
   - path: mmo-cr-catch-recording-service/compose.yml
+  - path: mmo-cr-user-profile-service/compose.yml
 
 services:
   # The reference-data and catch-recording services both define a "floci"
@@ -27,7 +28,7 @@ services:
       - ./compose/floci/start.d:/etc/floci/init/start.d:ro
       - floci-data:/app/data
 
-  # All three services default to host port 3001 inside their own compose.yml.
+  # All the services default to host port 3001 inside their own compose.yml.
   # Remap them so they can all run at the same time.
   mmo-cr-reference-data-service:
     ports: !override
@@ -36,6 +37,14 @@ services:
   mmo-cr-catch-recording-service:
     ports: !override
       - '3003:3001'
+
+  mmo-cr-user-profile-service:
+    ports: !override
+      - '3005:3001'
+    # Its own compose.yml doesn't mount .env, but the dev command watches
+    # /home/node/.env and crashes without it (scripts/start-up.sh creates it).
+    volumes:
+      - ./mmo-cr-user-profile-service/.env:/home/node/.env:ro
 
   # The authentication service's own compose.yml declares no networks (it has
   # no local dependencies of its own), so it only joins Compose's implicit

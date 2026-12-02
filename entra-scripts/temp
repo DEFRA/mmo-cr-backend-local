@@ -1,0 +1,90 @@
+When a frontend application authenticates with Microsoft Entra External ID (CIAM), the backend validates the resulting JSON Web Token (JWT) statelessly using asymmetric cryptography. Rather than contacting Microsoft Entra on every API request, the backend uses public signing keys published by Entra External ID to verify that the token is authentic, unaltered, and intended for that specific API. [1] (https://www.youtube.com/watch?v=iEEGqkBEYm0&t=23), [2] (https://learn.microsoft.com/en-us/azure/application-gateway/json-web-token-overview), [3] (https://stackoverflow.com/questions/63805478/how-does-a-backend-application-validate-a-jwt-token-sent-by-a-javascript-framewo)
+
+End-to-End Authentication & Validation Flow
+
+┌──────────────────┐         ┌───────────────────────────┐         ┌────────────────────┐
+│   Frontend App   │         │ Microsoft Entra External  │         │  Backend Service   │
+│  (SPA / Mobile)  │         │     ID (ciamlogin.com)    │         │  (Web API / Micro) │
+└────────┬─────────┘         └─────────────┬─────────────┘         └─────────┬──────────┘
+         │                                 │                                 │
+         │ 1. Login Request (Auth Code +   │                                 │
+         │    PKCE)                        │                                 │
+         ├────────────────────────────────►│                                 │
+         │                                 │                                 │
+         │ 2. Signs JWT with Private Key   │                                 │
+         │    & returns Access Token       │                                 │
+         │◄────────────────────────────────┤                                 │
+         │                                 │                                 │
+         │ 3. API Request                  │                                 │
+         │    Authorization: Bearer <JWT>  │                                 │
+         ├─────────────────────────────────┼────────────────────────────────►│
+         │                                 │                                 │
+         │                                 │ 4. Fetch OIDC Metadata & JWKS   │
+         │                                 │    (Public Keys) - Cached       │
+         │                                 │◄────────────────────────────────┤
+         │                                 │────────────────────────────────►│
+         │                                 │                                 │
+         │                                 │                         ┌───────┴───────┐
+         │                                 │                         │ 5. Local JWT  │
+         │                                 │                         │   Validation: │
+         │                                 │                         │  • Signature  │
+         │                                 │                         │  • Issuer     │
+         │                                 │                         │  • Audience   │
+         │                                 │                         │  • Expiration │
+         │                                 │                         │  • Scopes     │
+         │                                 │                         └───────┬───────┘
+         │ 6. 200 OK (Protected Data)      │                                 │
+         │    or 401/403 Unauthorized      │                                 │
+         │◄────────────────────────────────┼─────────────────────────────────┤
+
+Step-by-Step Breakdown
+
+
+1. Token Issuance (Frontend & Entra External ID)
+
+• User Authentication. The frontend redirects the user to your Entra External ID tenant endpoint (typically formatted as https://<tenant-name>.ciamlogin.com/...) using the Authorization Code Flow with PKCE. [1] (https://medium.com/the-new-control-plane/validating-the-id-and-access-jwt-signature-in-entra-external-id-d363a0e9dbb2), [2] (https://stackoverflow.com/questions/78691443/microsoft-entra-id-external-authentication-method)
+• Token Signing. Once the user signs in, Entra External ID generates an Access Token (JWT) containing user identity claims and requested API scopes. It signs this token using its private RSA key and stamps the key's ID (kid) into the JWT header. [1] (https://learn.microsoft.com/en-us/entra/identity-platform/v2-protocols-oidc), [2] (https://medium.com/@bharathdayals/jwt-authentication-end-to-end-ae6911a0b848), [3] (https://medium.com/the-new-control-plane/validating-the-id-and-access-jwt-signature-in-entra-external-id-d363a0e9dbb2), [4] (https://www.youtube.com/watch?v=iEEGqkBEYm0&t=23)
+• API Call. The frontend stores the token in memory and attaches it to outgoing backend HTTP requests using the Authorization: Bearer <token> header. [1] (https://cdn2.qualys.com/docs/generate_jwt_token_microsoft_entra.pdf)
+
+2. Public Key Discovery (Backend & Entra External ID)
+
+To verify the signature without knowing Entra's private key, the backend retrieves Entra's public keys: [1] (https://learn.microsoft.com/en-us/entra/identity/authentication/concept-authentication-external-method-provider), [2] (https://www.youtube.com/watch?v=iEEGqkBEYm0&t=23)
+• OIDC Discovery Document. On startup (or first request), the backend queries Entra External ID's well-known OpenID Connect metadata endpoint:
+https://<tenant-name>.ciamlogin.com/<tenant-id>/v2.0/.well-known/openid-configuration [1] (https://stackoverflow.com/questions/78691443/microsoft-entra-id-external-authentication-method), [2] (https://learn.microsoft.com/en-us/entra/identity-platform/v2-protocols-oidc), [3] (https://medium.com/the-new-control-plane/validating-the-id-and-access-jwt-signature-in-entra-external-id-d363a0e9dbb2)
+• JWKS Retrieval. From that JSON document, the backend extracts the jwks_uri (JSON Web Key Set endpoint) and downloads the active public keys. [1] (https://learn.microsoft.com/en-us/entra/external-id/customers/how-to-custom-oidc-federation-customers), [2] (https://learn.microsoft.com/en-us/entra/identity/authentication/concept-authentication-external-method-provider)
+• Local Caching. The backend caches these public keys in memory (usually for 12–24 hours) so it does not make network calls to Entra on every request. If Entra rotates its signing keys and a new kid arrives, the backend automatically refreshes its cache. [1] (https://stackoverflow.com/questions/63805478/how-does-a-backend-application-validate-a-jwt-token-sent-by-a-javascript-framewo), [2] (https://medium.com/@bharathdayals/jwt-authentication-end-to-end-ae6911a0b848), [3] (https://learn.microsoft.com/en-us/entra/identity-platform/v2-protocols-oidc), [4] (https://learn.microsoft.com/en-us/entra/identity/authentication/concept-authentication-external-method-provider)
+
+Inside the Backend Validation Pipeline
+
+A JWT consists of three Base64Url-encoded parts separated by dots (Header.Payload.Signature). The backend middleware validates them in sequence: [1] (https://medium.com/@bharathdayals/jwt-authentication-end-to-end-ae6911a0b848), [2] (https://www.youtube.com/watch?v=iEEGqkBEYm0&t=23)
+  Incoming JWT:  [ Header ] . [ Payload ] . [ Signature ]
+                     │             │              │
+                     ▼             │              ▼
+             Extract "kid" & "alg" │      Verify cryptographic
+                     │             │      match using Entra's
+                     └──────► [ JWKS ] ──► Public Key (RS256)
+                                   │
+                                   ▼ (If Signature Valid)
+                          Validate Payload Claims:
+                          1. iss (Issuer == Entra External ID URL)
+                          2. aud (Audience == Backend API Client ID)
+                          3. exp / nbf (Current time within window)
+                          4. scp / roles (Permissions match endpoint)
+• Cryptographic Signature Check. The backend reads the kid (Key ID) from the JWT header, selects the matching public key from its cached JWKS, and mathematically verifies the signature. If a single character in the header or payload was altered, the signature check fails immediately.
+• Issuer Validation (iss). The backend checks that the iss claim matches your specific Entra External ID tenant URL (e.g., https://<tenant-id>.ciamlogin.com/<tenant-id>/v2.0). This prevents tokens issued by other tenants or external identity providers from being accepted.
+• Audience Validation (aud). The backend verifies that the aud claim matches its own Application (Client) ID or Application ID URI registered in Entra. This ensures a token meant for a different service cannot be replayed against your API.
+• Lifetime Validation (exp and nbf). The backend confirms that the current UTC time is after the "not before" (nbf) timestamp and before the expiration (exp) timestamp.
+• Authorization Claims (scp or roles). Once authentication passes (401 checks), the backend checks the scp (delegated scopes) or roles (app roles) claims to verify the caller has permission to access the specific route (403 checks). [1] (https://juliocasal.com/blog/dealing-with-entra-id), [2] (https://stackoverflow.com/questions/66720526/how-to-validate-azuread-accesstoken-in-the-backend-api), [3] (https://techcommunity.microsoft.com/blog/itopstalkblog/json-web-token-jwt-validation-in-azure-application-gateway-secure-your-apis-at-t/4479428), [4] (https://learn.microsoft.com/en-us/entra/identity-platform/access-tokens), [5] (https://www.membrane-api.io/security/azure-ad-jwt/), [6] (https://www.youtube.com/watch?v=hdCy2XHA5d8&vl=en&t=36), [7] (https://learn.microsoft.com/en-us/entra/identity/authentication/concept-authentication-external-method-provider), [8] (https://stackoverflow.com/questions/63805478/how-does-a-backend-application-validate-a-jwt-token-sent-by-a-javascript-framewo), [9] (https://www.youtube.com/watch?v=iEEGqkBEYm0&t=23), [10] (https://medium.com/the-new-control-plane/validating-the-id-and-access-jwt-signature-in-entra-external-id-d363a0e9dbb2)
+
+Architectural Placement Options
+
+
+Validation Location  How It Works  Best Used For
+API Gateway / Reverse Proxy (e.g., Azure API Management, Azure Application Gateway)  Validates the JWT at the network edge, rejects invalid requests with 401/403, and forwards verified claims via headers to downstream services.  Microservices architectures where you want centralized security without duplicating validation logic.
+Backend Application Middleware (e.g., Microsoft.Identity.Web in .NET, Spring Security, Express middleware)  Built-in SDK middleware intercepts incoming requests, manages JWKS caching automatically, and populates the user principal context.  Monolithic APIs or services requiring defense-in-depth (validating tokens inside the service even behind a gateway).
+
+If you'd like to see a concrete implementation, let me know:
+• Your backend framework or language (e.g., ASP.NET Core, Node.js, Python, Java)
+• Whether you are using an API Gateway in front of your services
+I can provide the exact configuration code and validation parameters for your stack.
+ 

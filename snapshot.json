@@ -1,0 +1,89 @@
+{
+  "id": "ed0a1b09-6c3c-42a7-a826-fd91eacf8166",
+  "schemaVersion": 1,
+  "catchRecordReference": "GBR-BM45-181126-155221",
+  "ownerUserId": "local-stub",
+  "status": "SUBMITTED",
+  "numberOfSubmissions": 1,
+  "hasUnsubmittedChanges": false,
+  "createdAt": "2026-11-18T15:52:21.140Z",
+  "createdBy": "local-stub",
+  "updatedAt": "2026-11-18T15:52:56.505Z",
+  "updatedBy": "local-stub",
+  "submittedAt": "2026-11-18T15:52:56.505Z",
+  "submittedBy": "local-stub",
+  "completedAt": null,
+  "completedBy": null,
+  "vessel": {
+    "id": "00000000-0000-4000-8000-000000000012",
+    "rssSnapshot": "BM45",
+    "nameSnapshot": "SEA SPRAY",
+    "externalMarkSnapshot": "BM45",
+    "lengthOverallMetresSnapshot": 11.2
+  },
+  "trip": {
+    "startedAndFinishedToday": true,
+    "departurePort": {
+      "id": "4e9d942b-ca2e-4983-a38d-6fdfc960ef88",
+      "codeSnapshot": "GBVEN",
+      "nameSnapshot": "Ventnor"
+    },
+    "returnPort": {
+      "id": "4e9d942b-ca2e-4983-a38d-6fdfc960ef88",
+      "codeSnapshot": "GBVEN",
+      "nameSnapshot": "Ventnor"
+    },
+    "dateStarted": "2026-11-18",
+    "dateEnded": "2026-11-18"
+  },
+  "pairFishing": {
+    "enabled": false,
+    "pairVessel": null,
+    "pairSkipperName": null
+  },
+  "gears": [
+    {
+      "associationId": "d5bb3e42-8233-4889-ae79-8aa14e3075c5",
+      "gear": {
+        "id": "F3C85F59-1196-43DA-B74B-909F7D7BE451",
+        "codeSnapshot": "TBB",
+        "nameSnapshot": "Beam trawl"
+      },
+      "characteristics": [
+        {
+          "characteristicId": "ec4b5815-3b60-5463-934e-012280b5494a",
+          "value": 9,
+          "nameSnapshot": "Gear dimension by length or width of the gear - in metres: length of beams, trawl – perimeter of opening, seine nets – overall length, purse seine – length, purse seine – one boat operated – length, width of dredges, gill nets length",
+          "unitSnapshot": "m"
+        }
+      ],
+      "statisticalArea": {
+        "id": "50640",
+        "codeSnapshot": "52F26",
+        "nameSnapshot": "52F2"
+      },
+      "speciesCaught": [
+        {
+          "id": "F7C56C89-DC86-490E-82AB-637BB1B40F0C",
+          "faoCodeSnapshot": "COD",
+          "nameSnapshot": "Atlantic cod",
+          "weightAboveMinimumKg": 120.5,
+          "weightBelowMinimumKg": 4,
+          "weightLegallyDiscardedKg": null,
+          "weightPrecision": "oneDecimalPlace"
+        }
+      ]
+    }
+  ],
+  "speciesNotLanded": [
+    {
+      "id": "F7C56C89-DC86-490E-82AB-637BB1B40F0C",
+      "faoCodeSnapshot": "COD",
+      "nameSnapshot": "Atlantic cod",
+      "weightAboveMinimumKg": null,
+      "weightBelowMinimumKg": 2.5,
+      "weightLegallyDiscardedKg": null,
+      "weightPrecision": "oneDecimalPlace"
+    }
+  ]
+}

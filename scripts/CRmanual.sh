@@ -12,6 +12,8 @@
 #   MobCreate     Same as WebCreate, plus an explicit catchRecordReference
 #                 (GBR-{RSS}-{DDMMYY}-{HHMMSS})
 #   GetCR         Retrieve one Catch Record
+#   GetCrAll      List your own Catch Records (no limit param; server default applies)
+#   GetCrAllHistory  Combined lifecycle/audit history for $CATCH_RECORD_ID (no limit param)
 #   GetBasics     List/Get/History curl commands that read catch records
 #   SaveTrip      PATCH trip — a complete section object
 #   SavePairing   PATCH pairFishing — enabled
@@ -21,12 +23,27 @@
 #   SaveMob       Complete mobile replacement (PUT)
 #   Submit        Lifecycle transitions and submission artifacts, up to retrieving
 #                 an immutable artifact body (json/pdf) as an attachment download
-#   SaveFab       Vessel favourites and skippers — add favourites
-#   DelFab        Vessel favourites and skippers — delete favourites
+#   Amend         Start an in-place amendment (SUBMITTED/COMPLETE -> DRAFT)
+#   FavAddGears      Add a favourite gear
+#   FavListGears     List favourite gears
+#   FavDelGears      Remove a favourite gear
+#   FavAddSpecies    Add a favourite species
+#   FavListSpecies   List favourite species
+#   FavDelSpecies    Remove a favourite species
+#   FavAddPorts      Add a favourite port
+#   FavListPorts     List favourite ports
+#   FavDelPorts      Remove a favourite port
+#   FavAddSkippers   Add a vessel-owned skipper (captures its "id" as SKIPPER_ID)
+#   FavListSkippers  List vessel-owned skippers
+#   FavDelSkippers   Remove a vessel-owned skipper (uses SKIPPER_ID)
+#   FavAddAll        Runs FavAddGears, FavAddSpecies, FavAddPorts, FavAddSkippers
+#   FavDelAll        Runs FavDelGears, FavDelSpecies, FavDelPorts, FavDelSkippers
+#   FavListAll       Runs FavListGears, FavListSpecies, FavListPorts, FavListSkippers
+#   RunAll           Runs every command implemented above, in a sensible order
 #
 # Environment variables (defaults shown) may be overridden before running:
 #   TOKEN, VESSEL_ID, VERSION, PORT_ID, CR_URL, GEAR_ID, CHARACTERISTIC_ID,
-#   STATISTICAL_AREA_ID, SPECIES_ID, RSS, CATCH_RECORD_ID
+#   STATISTICAL_AREA_ID, SPECIES_ID, RSS, CATCH_RECORD_ID, SKIPPER_ID
 
 set -euo pipefail
 
@@ -67,9 +84,10 @@ save_state() {
 : "${SPECIES_ID:=F7C56C89-DC86-490E-82AB-637BB1B40F0C}"
 : "${RSS:=BM45}"
 : "${CATCH_RECORD_ID:=}"
+: "${SKIPPER_ID:=}"
 
 usage() {
-  sed -n '2,27p' "$0" | sed 's/^# \{0,1\}//'
+  sed -n '2,46p' "$0" | sed 's/^# \{0,1\}//'
   exit 1
 }
 
@@ -165,8 +183,20 @@ do_MobCreate() {
 }
 
 do_GetCR() {
-  echo "# Retrieve one Catch Record"
+  echo "# Retrieve one Catch Record "
   curl -s "$CR_URL/v1/catch-records/$CATCH_RECORD_ID" \
+    -H "Authorization: $TOKEN" | print_json
+}
+
+do_GetCrAll() {
+  echo "# List your own Catch Records"
+  curl -s "$CR_URL/v1/catch-records" \
+    -H "Authorization: $TOKEN" | print_json
+}
+
+do_GetCrAllHistory() {
+  echo "# Combined lifecycle/audit history"
+  curl -s "$CR_URL/v1/catch-records/$CATCH_RECORD_ID/history" \
     -H "Authorization: $TOKEN" | print_json
 }
 
@@ -320,10 +350,13 @@ do_SaveMob() {
 
 do_Submit() {
   echo "# Submit — generates the immutable JSON snapshot and PDF receipt"
-  curl -s -X POST "$CR_URL/v1/catch-records/$CATCH_RECORD_ID/submission" \
+  local response
+  response=$(curl -s -X POST "$CR_URL/v1/catch-records/$CATCH_RECORD_ID/submission" \
     -H "Authorization: $TOKEN" \
     -H "If-Match: $VERSION" \
-    -H "Idempotency-Key: $(uuidgen)" | print_json
+    -H "Idempotency-Key: $(uuidgen)")
+  echo "$response" | print_json
+  update_version_from "$response"
 
   echo
   echo "# List every submission version's artifact metadata (no artifact body)"
@@ -343,21 +376,64 @@ do_Submit() {
     -o receipt.pdf
 }
 
-do_SaveFab() {
+do_Amend() {
+  echo "# Start an in-place amendment (SUBMITTED/COMPLETE -> DRAFT)"
+  local response
+  response=$(curl -s -X POST "$CR_URL/v1/catch-records/$CATCH_RECORD_ID/edit-start" \
+    -H "Authorization: $TOKEN" \
+    -H "If-Match: $VERSION" \
+    -H "Idempotency-Key: $(uuidgen)")
+  echo "$response" | print_json
+  update_version_from "$response"
+}
+
+do_FavListGears() {
+  echo "# Favourite gears — list"
+  curl -s "$CR_URL/v1/vessels/$VESSEL_ID/favourite-gears" \
+    -H "Authorization: $TOKEN" | print_json
+}
+
+do_FavAddGears() {
   echo "# Add a favourite gear"
   curl -s -X POST "$CR_URL/v1/vessels/$VESSEL_ID/favourite-gears" \
     -H "Authorization: $TOKEN" \
     -H "Content-Type: application/json" \
     -d "{\"gearId\": \"$GEAR_ID\"}" | print_json
+}
 
-  echo
+do_FavDelGears() {
+  echo "# Remove the favourite gear"
+  curl -s -X DELETE "$CR_URL/v1/vessels/$VESSEL_ID/favourite-gears/$GEAR_ID" \
+    -H "Authorization: $TOKEN" | print_json
+}
+
+do_FavListSpecies() {
+  echo "# Favourite species — list"
+  curl -s "$CR_URL/v1/vessels/$VESSEL_ID/favourite-species" \
+    -H "Authorization: $TOKEN" | print_json
+}
+
+do_FavAddSpecies() {
   echo "# Add a favourite species"
   curl -s -X POST "$CR_URL/v1/vessels/$VESSEL_ID/favourite-species" \
     -H "Authorization: $TOKEN" \
     -H "Content-Type: application/json" \
     -d "{\"speciesId\": \"$SPECIES_ID\"}" | print_json
+}
 
-  echo
+do_FavDelSpecies() {
+  echo "# Remove the favourite species"
+  curl -s -X DELETE "$CR_URL/v1/vessels/$VESSEL_ID/favourite-species/$SPECIES_ID" \
+    -H "Authorization: $TOKEN" | print_json
+}
+
+do_FavListPorts() {
+  echo "# Favourite ports — list"
+  curl -s "$CR_URL/v1/vessels/$VESSEL_ID/favourite-ports" \
+    -H "Authorization: $TOKEN" | print_json
+}
+
+do_FavAddPorts() {
   echo "# Add a favourite port"
   curl -s -X POST "$CR_URL/v1/vessels/$VESSEL_ID/favourite-ports" \
     -H "Authorization: $TOKEN" \
@@ -365,20 +441,90 @@ do_SaveFab() {
     -d "{\"portId\": \"$PORT_ID\"}" | print_json
 }
 
-do_DelFab() {
-  echo "# Remove the favourite gear"
-  curl -s -X DELETE "$CR_URL/v1/vessels/$VESSEL_ID/favourite-gears/$GEAR_ID" \
-    -H "Authorization: $TOKEN" | print_json
-
-  echo
-  echo "# Remove the favourite species"
-  curl -s -X DELETE "$CR_URL/v1/vessels/$VESSEL_ID/favourite-species/$SPECIES_ID" \
-    -H "Authorization: $TOKEN" | print_json
-
-  echo
+do_FavDelPorts() {
   echo "# Remove the favourite port"
   curl -s -X DELETE "$CR_URL/v1/vessels/$VESSEL_ID/favourite-ports/$PORT_ID" \
     -H "Authorization: $TOKEN" | print_json
+}
+
+do_FavListSkippers() {
+  echo "# Vessel-owned skippers — list"
+  curl -s "$CR_URL/v1/vessels/$VESSEL_ID/skippers" \
+    -H "Authorization: $TOKEN" | print_json
+}
+
+do_FavAddSkippers() {
+  echo "# Add a vessel-owned skipper — name is required; phoneNumber/email are each optional"
+  local response
+  response=$(curl -s -X POST "$CR_URL/v1/vessels/$VESSEL_ID/skippers" \
+    -H "Authorization: $TOKEN" \
+    -H "Content-Type: application/json" \
+    -d '{"name": "Jane Doe", "phoneNumber": "01234 567890", "email": "jane.doe@example.com"}')
+
+  echo "$response" | print_json
+
+  local new_skipper_id
+  new_skipper_id=$(echo "$response" | jq -r '.id // .skippers[-1].id // empty')
+  if [ -n "${new_skipper_id:-}" ]; then
+    save_state SKIPPER_ID "$new_skipper_id"
+    echo ">>> SKIPPER_ID updated to $SKIPPER_ID"
+  fi
+}
+
+do_FavDelSkippers() {
+  echo "# Remove the vessel-owned skipper"
+  curl -s -X DELETE "$CR_URL/v1/vessels/$VESSEL_ID/skippers/$SKIPPER_ID" \
+    -H "Authorization: $TOKEN" | print_json
+}
+
+do_FavAddAll() {
+  do_FavAddGears
+  echo
+  do_FavAddSpecies
+  echo
+  do_FavAddPorts
+  echo
+  do_FavAddSkippers
+}
+
+do_FavDelAll() {
+  do_FavDelGears
+  echo
+  do_FavDelSpecies
+  echo
+  do_FavDelPorts
+  echo
+  do_FavDelSkippers
+}
+
+do_FavListAll() {
+  do_FavListGears
+  echo
+  do_FavListSpecies
+  echo
+  do_FavListPorts
+  echo
+  do_FavListSkippers
+}
+
+do_RunAll() {
+  do_Health
+  echo
+  do_SaveWeb
+  echo
+  do_SaveMob
+  echo
+  do_Submit
+  echo
+  do_MobCreate
+  echo
+  do_GetBasics
+  echo
+  do_FavAddAll
+  echo
+  do_FavListAll
+  echo
+  do_FavDelAll
 }
 
 # ---- Dispatch ---------------------------------------------------------------
@@ -388,6 +534,8 @@ case "$ACTION" in
   WebCreate)    do_WebCreate ;;
   MobCreate)    do_MobCreate ;;
   GetCR)        do_GetCR ;;
+  GetCrAll)     do_GetCrAll ;;
+  GetCrAllHistory) do_GetCrAllHistory ;;
   GetBasics)    do_GetBasics ;;
   SaveTrip)     do_SaveTrip ;;
   SavePairing)  do_SavePairing ;;
@@ -396,8 +544,23 @@ case "$ACTION" in
   SaveWeb)      do_SaveWeb ;;
   SaveMob)      do_SaveMob ;;
   Submit)       do_Submit ;;
-  SaveFab)      do_SaveFab ;;
-  DelFab)       do_DelFab ;;
+  Amend)        do_Amend ;;
+  FavAddGears)     do_FavAddGears ;;
+  FavListGears)    do_FavListGears ;;
+  FavDelGears)     do_FavDelGears ;;
+  FavAddSpecies)   do_FavAddSpecies ;;
+  FavListSpecies)  do_FavListSpecies ;;
+  FavDelSpecies)   do_FavDelSpecies ;;
+  FavAddPorts)     do_FavAddPorts ;;
+  FavListPorts)    do_FavListPorts ;;
+  FavDelPorts)     do_FavDelPorts ;;
+  FavAddSkippers)  do_FavAddSkippers ;;
+  FavListSkippers) do_FavListSkippers ;;
+  FavDelSkippers)  do_FavDelSkippers ;;
+  FavAddAll)       do_FavAddAll ;;
+  FavDelAll)       do_FavDelAll ;;
+  FavListAll)      do_FavListAll ;;
+  RunAll)          do_RunAll ;;
   *)
     echo "Error: unknown parameter '$ACTION'" >&2
     usage

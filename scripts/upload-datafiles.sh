@@ -10,10 +10,10 @@
 #   export BASE_URL=http://localhost:3002
 set -euo pipefail
 
-export READ_TOKEN=read-token
-export WRITE_TOKEN=write-token
-export NO_PERMISSION_TOKEN=no-permission-token
-export BASE_URL=http://localhost:3002
+# export READ_TOKEN=read-token
+# export WRITE_TOKEN=write-token
+# export NO_PERMISSION_TOKEN=no-permission-token
+# export BASE_URL=http://localhost:3002
 
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 REPO_ROOT="$(dirname "$SCRIPT_DIR")"

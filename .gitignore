@@ -10,3 +10,4 @@ coverage
 .eslintcache
 .env
 design
+scripts/.CRmanual.state
