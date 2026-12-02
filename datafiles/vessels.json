@@ -2,7 +2,7 @@
   "dataset": "vessels",
   "collectionId": "00000000-0000-4000-8000-000000000010",
   "schemaVersion": "1.0",
-  "version": "local-seed-1",
+  "version": "local-seed-2",
   "generatedAt": "2026-01-01T00:00:00Z",
   "itemCount": 3,
   "items": [
@@ -41,7 +41,7 @@
       "registrationCountryCode": "GBR",
       "lengthOverallMetres": 11.2,
       "status": "active",
-      "activeFrom": "2018-06-01",
+      "activeFrom": "2018-06-10",
       "activeTo": null
     },
     {

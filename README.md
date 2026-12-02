@@ -12,8 +12,10 @@ mmo-cr-backend-local/
 ├── mmo-cr-authentication-service/
 │   ├── .env                           # local config for this service (see below)
 │   └── compose.yml
-└── mmo-cr-reference-data-service/
-    ├── .env                           # local config for this service (see below)
+├── mmo-cr-reference-data-service/
+│   ├── .env                           # local config for this service (see below)
+│   └── compose.yml
+└── mmo-cr-user-profile-service/       # mock user profile service
     └── compose.yml
 ```
 
@@ -87,6 +89,7 @@ curl -s http://localhost:3004/health | jq                    # authentication se
 curl -s http://localhost:3002/health | jq                    # reference data service
 curl -s http://localhost:3002/health/ready | jq              # confirms all datasets hydrated
 curl -s http://localhost:3002/health/dependencies | jq       # per-dependency status
+curl -s http://localhost:3005/health | jq                    # user profile service
 ```
 
 `health/ready` should report `"ready": true` with all 6 mandatory datasets loaded.
@@ -97,6 +100,8 @@ curl -s http://localhost:3002/health/dependencies | jq       # per-dependency st
 | --- | --- | --- |
 | `mmo-cr-authentication-service` | 3004 | 3001 |
 | `mmo-cr-reference-data-service` | 3002 | 3001 |
+| `mmo-cr-catch-recording-service` | 3003 | 3001 |
+| `mmo-cr-user-profile-service` | 3005 | 3001 |
 | `floci` (shared AWS emulator) | 4566 | 4566 |
 
 Both app services listen on the same internal container port (`3001`) — that's harmless since

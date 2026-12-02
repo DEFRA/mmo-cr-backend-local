@@ -125,6 +125,86 @@
       "name": "Model of trawl",
       "dataType": "number",
       "unit": "count"
+    },
+    {
+      "id": "f2021b83-8f94-55c2-8c37-f45a04f5a2a0",
+      "key": "number-of-times-gear-shot",
+      "code": "NEW",
+      "name": "Number of times gear was shot on the trip",
+      "welshName": "Sawl gwaith defnyddiwyd yr offer yn ystod y daith",
+      "dataType": "number",
+      "unit": "count",
+      "gearType": "mobile"
+    },
+    {
+      "id": "3f1bf142-9d53-573c-bf8b-92db0431d531",
+      "key": "total-length-of-nets-hauled-during-trip",
+      "code": "GM",
+      "name": "Total length of nets hauled during the trip (m)",
+      "welshName": "Cyfanswm hyd y rhwydi a dynnwyd yn ystod y daith",
+      "dataType": "number",
+      "unit": "m",
+      "gearType": "static"
+    },
+    {
+      "id": "2ab6487e-b8bc-5eaa-96b4-081e008ff0a8",
+      "key": "total-length-of-nets-set-end-of-trip",
+      "code": "NEW",
+      "name": "Total length of nets left in the water at the end of the trip (m)",
+      "welshName": "Cyfanswm hyd y rhwydi a adawyd yn y dŵr ar ddiwedd y daith",
+      "dataType": "number",
+      "unit": "m",
+      "gearType": "static"
+    },
+    {
+      "id": "9cdb2ba4-017a-57c0-87ab-d431c37f87d0",
+      "key": "total-number-of-pots-hauled-during-trip",
+      "code": "GN",
+      "name": "Total number of pots or traps hauled during the trip",
+      "welshName": "Nodwch gyfanswm y potiau neu’r trapiau a dynnwyd yn ystod y daith",
+      "dataType": "number",
+      "unit": "count",
+      "gearType": "static"
+    },
+    {
+      "id": "04a6ac4c-bd3f-5785-b063-b6c8f97c62fd",
+      "key": "total-number-of-pots-set-end-of-trip",
+      "code": "NEW",
+      "name": "Total number of pots or traps left in the water at the end of the trip",
+      "welshName": "Nodwch gyfanswm y potiau neu’r trapiau a adawyd yn y dŵr ar ddiwedd y daith",
+      "dataType": "number",
+      "unit": "count",
+      "gearType": "static"
+    },
+    {
+      "id": "16a48c8b-00b8-53a5-9614-4662a69be659",
+      "key": "total-number-of-rods-used-during-trip",
+      "code": "NI",
+      "name": "Number of rods and lines used on the trip",
+      "welshName": "Nifer y rhodenni a llinellau a ddefnyddiwyd ar y daith",
+      "dataType": "number",
+      "unit": "count",
+      "gearType": "mobile"
+    },
+    {
+      "id": "faa23c0d-56ec-52d9-a869-c8212e3efc2f",
+      "key": "total-number-of-hooks-hauled-during-trip",
+      "code": "GN",
+      "name": "Total number of hooks hauled during the trip",
+      "welshName": "Cyfanswm y bachau a dynnwyd yn ystod y daith",
+      "dataType": "number",
+      "unit": "count",
+      "gearType": "static"
+    },
+    {
+      "id": "a8abdc89-ea56-5543-81d8-10d88993bd44",
+      "key": "total-number-of-hooks-set-end-of-trip",
+      "code": "NEW",
+      "name": "Total number of hooks left in the water at the end of the trip",
+      "welshName": "Cyfanswm y bachau a adawyd yn y dŵr ar ddiwedd y daith",
+      "dataType": "number",
+      "unit": "count",
+      "gearType": "static"
     }
   ],
   "items": [
@@ -156,6 +236,17 @@
             "10-to-12m",
             "over-12m"
           ]
+        },
+        {
+          "id": "3590dbc2-8b08-5bc4-87f5-0fd86807130b",
+          "characteristicId": "f2021b83-8f94-55c2-8c37-f45a04f5a2a0",
+          "fixed": false,
+          "required": false,
+          "vesselLengthApplicability": [
+            "under-10m",
+            "10-to-12m",
+            "over-12m"
+          ]
         }
       ],
       "active": true
@@ -167,7 +258,30 @@
       "type": "static",
       "categoryId": "410a9302-2d19-5645-a438-29dd06a01edc",
       "pairFishing": false,
-      "applicableCharacteristics": [],
+      "applicableCharacteristics": [
+        {
+          "id": "96812fbd-4f6a-57c1-a573-a05266ac5538",
+          "characteristicId": "9cdb2ba4-017a-57c0-87ab-d431c37f87d0",
+          "fixed": false,
+          "required": false,
+          "vesselLengthApplicability": [
+            "under-10m",
+            "10-to-12m",
+            "over-12m"
+          ]
+        },
+        {
+          "id": "986bc02b-6cb5-594e-87a9-4d74d070101c",
+          "characteristicId": "04a6ac4c-bd3f-5785-b063-b6c8f97c62fd",
+          "fixed": false,
+          "required": false,
+          "vesselLengthApplicability": [
+            "under-10m",
+            "10-to-12m",
+            "over-12m"
+          ]
+        }
+      ],
       "active": true
     },
     {
@@ -184,6 +298,28 @@
           "fixed": true,
           "required": false,
           "vesselLengthApplicability": [
+            "10-to-12m",
+            "over-12m"
+          ]
+        },
+        {
+          "id": "edd63ffd-d8ff-542c-8111-f1e87dddd1f6",
+          "characteristicId": "9cdb2ba4-017a-57c0-87ab-d431c37f87d0",
+          "fixed": false,
+          "required": false,
+          "vesselLengthApplicability": [
+            "under-10m",
+            "10-to-12m",
+            "over-12m"
+          ]
+        },
+        {
+          "id": "d9566dd8-b926-51c7-989c-7bec8037502b",
+          "characteristicId": "04a6ac4c-bd3f-5785-b063-b6c8f97c62fd",
+          "fixed": false,
+          "required": false,
+          "vesselLengthApplicability": [
+            "under-10m",
             "10-to-12m",
             "over-12m"
           ]
@@ -253,6 +389,28 @@
           "id": "3bba9222-5b8f-5624-8052-098acd350d4c",
           "characteristicId": "75059cf6-a23c-5612-80e6-c7f5031c9519",
           "fixed": true,
+          "required": false,
+          "vesselLengthApplicability": [
+            "under-10m",
+            "10-to-12m",
+            "over-12m"
+          ]
+        },
+        {
+          "id": "b481cf88-226d-5f8e-9b95-c948c346b522",
+          "characteristicId": "3f1bf142-9d53-573c-bf8b-92db0431d531",
+          "fixed": false,
+          "required": false,
+          "vesselLengthApplicability": [
+            "under-10m",
+            "10-to-12m",
+            "over-12m"
+          ]
+        },
+        {
+          "id": "0e946b0c-197b-5541-8b44-5ab6576089b2",
+          "characteristicId": "2ab6487e-b8bc-5eaa-96b4-081e008ff0a8",
+          "fixed": false,
           "required": false,
           "vesselLengthApplicability": [
             "under-10m",
@@ -331,6 +489,28 @@
             "10-to-12m",
             "over-12m"
           ]
+        },
+        {
+          "id": "10e79b23-f79f-574e-8e61-5f91cea535a5",
+          "characteristicId": "3f1bf142-9d53-573c-bf8b-92db0431d531",
+          "fixed": false,
+          "required": false,
+          "vesselLengthApplicability": [
+            "under-10m",
+            "10-to-12m",
+            "over-12m"
+          ]
+        },
+        {
+          "id": "d2c9c133-e5ee-5a15-9ff6-f9e62ec4f931",
+          "characteristicId": "2ab6487e-b8bc-5eaa-96b4-081e008ff0a8",
+          "fixed": false,
+          "required": false,
+          "vesselLengthApplicability": [
+            "under-10m",
+            "10-to-12m",
+            "over-12m"
+          ]
         }
       ],
       "active": true
@@ -400,6 +580,28 @@
           "fixed": false,
           "required": false,
           "vesselLengthApplicability": [
+            "10-to-12m",
+            "over-12m"
+          ]
+        },
+        {
+          "id": "be061d1a-54ac-57e8-a78b-df4709c8259e",
+          "characteristicId": "3f1bf142-9d53-573c-bf8b-92db0431d531",
+          "fixed": false,
+          "required": false,
+          "vesselLengthApplicability": [
+            "under-10m",
+            "10-to-12m",
+            "over-12m"
+          ]
+        },
+        {
+          "id": "6662d7a0-1875-52d0-b56d-c6c3acabf72c",
+          "characteristicId": "2ab6487e-b8bc-5eaa-96b4-081e008ff0a8",
+          "fixed": false,
+          "required": false,
+          "vesselLengthApplicability": [
+            "under-10m",
             "10-to-12m",
             "over-12m"
           ]
@@ -475,6 +677,28 @@
             "10-to-12m",
             "over-12m"
           ]
+        },
+        {
+          "id": "38bc0f8f-2608-511c-b8e5-eb4f1f807c69",
+          "characteristicId": "3f1bf142-9d53-573c-bf8b-92db0431d531",
+          "fixed": false,
+          "required": false,
+          "vesselLengthApplicability": [
+            "under-10m",
+            "10-to-12m",
+            "over-12m"
+          ]
+        },
+        {
+          "id": "51a87916-c842-5221-bc60-60cdb0c0a120",
+          "characteristicId": "2ab6487e-b8bc-5eaa-96b4-081e008ff0a8",
+          "fixed": false,
+          "required": false,
+          "vesselLengthApplicability": [
+            "under-10m",
+            "10-to-12m",
+            "over-12m"
+          ]
         }
       ],
       "active": true
@@ -544,6 +768,28 @@
           "fixed": false,
           "required": false,
           "vesselLengthApplicability": [
+            "10-to-12m",
+            "over-12m"
+          ]
+        },
+        {
+          "id": "c8423c1f-d07e-5ab9-8ae3-9f8b7fd33a80",
+          "characteristicId": "3f1bf142-9d53-573c-bf8b-92db0431d531",
+          "fixed": false,
+          "required": false,
+          "vesselLengthApplicability": [
+            "under-10m",
+            "10-to-12m",
+            "over-12m"
+          ]
+        },
+        {
+          "id": "95c64a4c-4f1c-57f3-88ab-f42f9ee37bb9",
+          "characteristicId": "2ab6487e-b8bc-5eaa-96b4-081e008ff0a8",
+          "fixed": false,
+          "required": false,
+          "vesselLengthApplicability": [
+            "under-10m",
             "10-to-12m",
             "over-12m"
           ]
@@ -619,6 +865,28 @@
             "10-to-12m",
             "over-12m"
           ]
+        },
+        {
+          "id": "75c7e2ee-3ed7-5183-b618-10405cc49f01",
+          "characteristicId": "3f1bf142-9d53-573c-bf8b-92db0431d531",
+          "fixed": false,
+          "required": false,
+          "vesselLengthApplicability": [
+            "under-10m",
+            "10-to-12m",
+            "over-12m"
+          ]
+        },
+        {
+          "id": "8c2f4bb8-39b5-5fce-a7d4-639748f7987f",
+          "characteristicId": "2ab6487e-b8bc-5eaa-96b4-081e008ff0a8",
+          "fixed": false,
+          "required": false,
+          "vesselLengthApplicability": [
+            "under-10m",
+            "10-to-12m",
+            "over-12m"
+          ]
         }
       ],
       "active": true
@@ -671,6 +939,17 @@
             "10-to-12m",
             "over-12m"
           ]
+        },
+        {
+          "id": "7b1b1f6e-e821-551a-8ff3-16e934c453c2",
+          "characteristicId": "f2021b83-8f94-55c2-8c37-f45a04f5a2a0",
+          "fixed": false,
+          "required": false,
+          "vesselLengthApplicability": [
+            "under-10m",
+            "10-to-12m",
+            "over-12m"
+          ]
         }
       ],
       "active": true
@@ -699,6 +978,39 @@
           "fixed": true,
           "required": false,
           "vesselLengthApplicability": [
+            "10-to-12m",
+            "over-12m"
+          ]
+        },
+        {
+          "id": "0330b71e-8216-5e39-8e00-2d5fe42d3e17",
+          "characteristicId": "16a48c8b-00b8-53a5-9614-4662a69be659",
+          "fixed": false,
+          "required": false,
+          "vesselLengthApplicability": [
+            "under-10m",
+            "10-to-12m",
+            "over-12m"
+          ]
+        },
+        {
+          "id": "c7e02ad7-2f93-572e-bea9-484432a8c193",
+          "characteristicId": "faa23c0d-56ec-52d9-a869-c8212e3efc2f",
+          "fixed": false,
+          "required": false,
+          "vesselLengthApplicability": [
+            "under-10m",
+            "10-to-12m",
+            "over-12m"
+          ]
+        },
+        {
+          "id": "d50dcd43-f343-5e18-a345-caea0f3787f1",
+          "characteristicId": "a8abdc89-ea56-5543-81d8-10d88993bd44",
+          "fixed": false,
+          "required": false,
+          "vesselLengthApplicability": [
+            "under-10m",
             "10-to-12m",
             "over-12m"
           ]
@@ -733,6 +1045,39 @@
             "10-to-12m",
             "over-12m"
           ]
+        },
+        {
+          "id": "20f2cca1-a2f5-536d-8656-615c08093ccf",
+          "characteristicId": "16a48c8b-00b8-53a5-9614-4662a69be659",
+          "fixed": false,
+          "required": false,
+          "vesselLengthApplicability": [
+            "under-10m",
+            "10-to-12m",
+            "over-12m"
+          ]
+        },
+        {
+          "id": "21a8d054-dce7-5fdb-b34f-670965013aff",
+          "characteristicId": "faa23c0d-56ec-52d9-a869-c8212e3efc2f",
+          "fixed": false,
+          "required": false,
+          "vesselLengthApplicability": [
+            "under-10m",
+            "10-to-12m",
+            "over-12m"
+          ]
+        },
+        {
+          "id": "b708d3a8-17cf-5726-a850-0877fcc49bdd",
+          "characteristicId": "a8abdc89-ea56-5543-81d8-10d88993bd44",
+          "fixed": false,
+          "required": false,
+          "vesselLengthApplicability": [
+            "under-10m",
+            "10-to-12m",
+            "over-12m"
+          ]
         }
       ],
       "active": true
@@ -761,6 +1106,39 @@
           "fixed": false,
           "required": false,
           "vesselLengthApplicability": [
+            "10-to-12m",
+            "over-12m"
+          ]
+        },
+        {
+          "id": "6973d0e9-35d1-5560-91f5-5edd54d155b8",
+          "characteristicId": "16a48c8b-00b8-53a5-9614-4662a69be659",
+          "fixed": false,
+          "required": false,
+          "vesselLengthApplicability": [
+            "under-10m",
+            "10-to-12m",
+            "over-12m"
+          ]
+        },
+        {
+          "id": "781a03bf-da6d-5fe2-ae11-7eba48a8a813",
+          "characteristicId": "faa23c0d-56ec-52d9-a869-c8212e3efc2f",
+          "fixed": false,
+          "required": false,
+          "vesselLengthApplicability": [
+            "under-10m",
+            "10-to-12m",
+            "over-12m"
+          ]
+        },
+        {
+          "id": "7b099c80-fa7d-5671-8cb5-e9e039903006",
+          "characteristicId": "a8abdc89-ea56-5543-81d8-10d88993bd44",
+          "fixed": false,
+          "required": false,
+          "vesselLengthApplicability": [
+            "under-10m",
             "10-to-12m",
             "over-12m"
           ]
@@ -795,6 +1173,39 @@
             "10-to-12m",
             "over-12m"
           ]
+        },
+        {
+          "id": "3852f391-4957-575c-a58e-80f765f229fb",
+          "characteristicId": "16a48c8b-00b8-53a5-9614-4662a69be659",
+          "fixed": false,
+          "required": false,
+          "vesselLengthApplicability": [
+            "under-10m",
+            "10-to-12m",
+            "over-12m"
+          ]
+        },
+        {
+          "id": "deb23fe6-8f18-520a-a3a6-9942010feef4",
+          "characteristicId": "faa23c0d-56ec-52d9-a869-c8212e3efc2f",
+          "fixed": false,
+          "required": false,
+          "vesselLengthApplicability": [
+            "under-10m",
+            "10-to-12m",
+            "over-12m"
+          ]
+        },
+        {
+          "id": "b656c234-898d-5054-90e5-3cd859ebf8cc",
+          "characteristicId": "a8abdc89-ea56-5543-81d8-10d88993bd44",
+          "fixed": false,
+          "required": false,
+          "vesselLengthApplicability": [
+            "under-10m",
+            "10-to-12m",
+            "over-12m"
+          ]
         }
       ],
       "active": true
@@ -826,6 +1237,39 @@
             "10-to-12m",
             "over-12m"
           ]
+        },
+        {
+          "id": "67208a12-54cb-50a9-90e3-7b71f91b21a6",
+          "characteristicId": "16a48c8b-00b8-53a5-9614-4662a69be659",
+          "fixed": false,
+          "required": false,
+          "vesselLengthApplicability": [
+            "under-10m",
+            "10-to-12m",
+            "over-12m"
+          ]
+        },
+        {
+          "id": "9b671c34-2d40-54f8-a462-9e6f17f22511",
+          "characteristicId": "faa23c0d-56ec-52d9-a869-c8212e3efc2f",
+          "fixed": false,
+          "required": false,
+          "vesselLengthApplicability": [
+            "under-10m",
+            "10-to-12m",
+            "over-12m"
+          ]
+        },
+        {
+          "id": "ca8bee25-3623-53e5-bf24-0a9412ebf93c",
+          "characteristicId": "a8abdc89-ea56-5543-81d8-10d88993bd44",
+          "fixed": false,
+          "required": false,
+          "vesselLengthApplicability": [
+            "under-10m",
+            "10-to-12m",
+            "over-12m"
+          ]
         }
       ],
       "active": true
@@ -837,7 +1281,41 @@
       "type": "static",
       "categoryId": "688bfa38-2c61-54e2-904f-8cb5453f2b41",
       "pairFishing": false,
-      "applicableCharacteristics": [],
+      "applicableCharacteristics": [
+        {
+          "id": "3994a3ce-f76a-587d-8874-a05a2b777dca",
+          "characteristicId": "16a48c8b-00b8-53a5-9614-4662a69be659",
+          "fixed": false,
+          "required": false,
+          "vesselLengthApplicability": [
+            "under-10m",
+            "10-to-12m",
+            "over-12m"
+          ]
+        },
+        {
+          "id": "59f7cadc-44f9-5c22-aad6-3587cab2f2c5",
+          "characteristicId": "faa23c0d-56ec-52d9-a869-c8212e3efc2f",
+          "fixed": false,
+          "required": false,
+          "vesselLengthApplicability": [
+            "under-10m",
+            "10-to-12m",
+            "over-12m"
+          ]
+        },
+        {
+          "id": "09ed42cf-4a7c-5c90-8928-83158c2042c2",
+          "characteristicId": "a8abdc89-ea56-5543-81d8-10d88993bd44",
+          "fixed": false,
+          "required": false,
+          "vesselLengthApplicability": [
+            "under-10m",
+            "10-to-12m",
+            "over-12m"
+          ]
+        }
+      ],
       "active": true
     },
     {
@@ -847,7 +1325,41 @@
       "type": "static",
       "categoryId": "688bfa38-2c61-54e2-904f-8cb5453f2b41",
       "pairFishing": false,
-      "applicableCharacteristics": [],
+      "applicableCharacteristics": [
+        {
+          "id": "0085dd68-f526-59c5-9880-e7c8655e349c",
+          "characteristicId": "16a48c8b-00b8-53a5-9614-4662a69be659",
+          "fixed": false,
+          "required": false,
+          "vesselLengthApplicability": [
+            "under-10m",
+            "10-to-12m",
+            "over-12m"
+          ]
+        },
+        {
+          "id": "045c6e89-d89b-54f9-8294-f9595e55a246",
+          "characteristicId": "faa23c0d-56ec-52d9-a869-c8212e3efc2f",
+          "fixed": false,
+          "required": false,
+          "vesselLengthApplicability": [
+            "under-10m",
+            "10-to-12m",
+            "over-12m"
+          ]
+        },
+        {
+          "id": "add4e2e6-4dbb-5bc3-a662-a7c237b1fecf",
+          "characteristicId": "a8abdc89-ea56-5543-81d8-10d88993bd44",
+          "fixed": false,
+          "required": false,
+          "vesselLengthApplicability": [
+            "under-10m",
+            "10-to-12m",
+            "over-12m"
+          ]
+        }
+      ],
       "active": true
     },
     {
@@ -919,6 +1431,17 @@
             "10-to-12m",
             "over-12m"
           ]
+        },
+        {
+          "id": "a4a9747d-3019-5154-bd0f-268f1ee8677f",
+          "characteristicId": "f2021b83-8f94-55c2-8c37-f45a04f5a2a0",
+          "fixed": false,
+          "required": false,
+          "vesselLengthApplicability": [
+            "under-10m",
+            "10-to-12m",
+            "over-12m"
+          ]
         }
       ],
       "active": true
@@ -956,6 +1479,17 @@
           "id": "31b185d9-b184-56ae-93f5-ffc9b178724f",
           "characteristicId": "3ec8712d-82a2-5520-bc06-b7cccabb34d4",
           "fixed": true,
+          "required": false,
+          "vesselLengthApplicability": [
+            "under-10m",
+            "10-to-12m",
+            "over-12m"
+          ]
+        },
+        {
+          "id": "110c4bbd-5621-543a-b7ba-732c9942b321",
+          "characteristicId": "f2021b83-8f94-55c2-8c37-f45a04f5a2a0",
+          "fixed": false,
           "required": false,
           "vesselLengthApplicability": [
             "under-10m",
@@ -1004,6 +1538,17 @@
             "10-to-12m",
             "over-12m"
           ]
+        },
+        {
+          "id": "6619cdaa-912f-5ba2-a3d2-bf38aa8cff73",
+          "characteristicId": "f2021b83-8f94-55c2-8c37-f45a04f5a2a0",
+          "fixed": false,
+          "required": false,
+          "vesselLengthApplicability": [
+            "under-10m",
+            "10-to-12m",
+            "over-12m"
+          ]
         }
       ],
       "active": true
@@ -1040,6 +1585,17 @@
           "id": "3a06cccc-b99f-54fd-a73b-3b5db995cb20",
           "characteristicId": "75059cf6-a23c-5612-80e6-c7f5031c9519",
           "fixed": true,
+          "required": false,
+          "vesselLengthApplicability": [
+            "under-10m",
+            "10-to-12m",
+            "over-12m"
+          ]
+        },
+        {
+          "id": "2d36cabe-7d4e-527f-9b7f-594915e6ce3f",
+          "characteristicId": "f2021b83-8f94-55c2-8c37-f45a04f5a2a0",
+          "fixed": false,
           "required": false,
           "vesselLengthApplicability": [
             "under-10m",
@@ -1088,6 +1644,17 @@
             "10-to-12m",
             "over-12m"
           ]
+        },
+        {
+          "id": "40e75711-365b-584d-a6dd-10c80e8b6f0a",
+          "characteristicId": "f2021b83-8f94-55c2-8c37-f45a04f5a2a0",
+          "fixed": false,
+          "required": false,
+          "vesselLengthApplicability": [
+            "under-10m",
+            "10-to-12m",
+            "over-12m"
+          ]
         }
       ],
       "active": true
@@ -1127,6 +1694,17 @@
           "fixed": true,
           "required": false,
           "vesselLengthApplicability": [
+            "10-to-12m",
+            "over-12m"
+          ]
+        },
+        {
+          "id": "4384ce03-4ceb-589d-9d8c-0cf9cecec399",
+          "characteristicId": "f2021b83-8f94-55c2-8c37-f45a04f5a2a0",
+          "fixed": false,
+          "required": false,
+          "vesselLengthApplicability": [
+            "under-10m",
             "10-to-12m",
             "over-12m"
           ]
@@ -1181,6 +1759,17 @@
           "vesselLengthApplicability": [
             "under-10m"
           ]
+        },
+        {
+          "id": "a8c89625-404a-5232-bdba-1f5bf8e716d3",
+          "characteristicId": "f2021b83-8f94-55c2-8c37-f45a04f5a2a0",
+          "fixed": false,
+          "required": false,
+          "vesselLengthApplicability": [
+            "under-10m",
+            "10-to-12m",
+            "over-12m"
+          ]
         }
       ],
       "active": true
@@ -1219,6 +1808,17 @@
           "fixed": true,
           "required": false,
           "vesselLengthApplicability": [
+            "10-to-12m",
+            "over-12m"
+          ]
+        },
+        {
+          "id": "56db8fcd-44ab-5846-8a9f-c1f85af0b948",
+          "characteristicId": "f2021b83-8f94-55c2-8c37-f45a04f5a2a0",
+          "fixed": false,
+          "required": false,
+          "vesselLengthApplicability": [
+            "under-10m",
             "10-to-12m",
             "over-12m"
           ]
@@ -1264,6 +1864,17 @@
             "10-to-12m",
             "over-12m"
           ]
+        },
+        {
+          "id": "006d936f-37e6-56e6-874e-03712af68617",
+          "characteristicId": "f2021b83-8f94-55c2-8c37-f45a04f5a2a0",
+          "fixed": false,
+          "required": false,
+          "vesselLengthApplicability": [
+            "under-10m",
+            "10-to-12m",
+            "over-12m"
+          ]
         }
       ],
       "active": true
@@ -1290,6 +1901,17 @@
           "id": "554b94ff-ca1d-5412-b4f6-bc24d81bcabc",
           "characteristicId": "75059cf6-a23c-5612-80e6-c7f5031c9519",
           "fixed": true,
+          "required": false,
+          "vesselLengthApplicability": [
+            "under-10m",
+            "10-to-12m",
+            "over-12m"
+          ]
+        },
+        {
+          "id": "3a0d7b4f-01a1-5b09-ad9a-497eb5eabab2",
+          "characteristicId": "f2021b83-8f94-55c2-8c37-f45a04f5a2a0",
+          "fixed": false,
           "required": false,
           "vesselLengthApplicability": [
             "under-10m",
@@ -1328,6 +1950,17 @@
             "10-to-12m",
             "over-12m"
           ]
+        },
+        {
+          "id": "aa4152f0-b2d8-555f-a70a-69fe3da7b433",
+          "characteristicId": "f2021b83-8f94-55c2-8c37-f45a04f5a2a0",
+          "fixed": false,
+          "required": false,
+          "vesselLengthApplicability": [
+            "under-10m",
+            "10-to-12m",
+            "over-12m"
+          ]
         }
       ],
       "active": true
@@ -1344,6 +1977,17 @@
           "id": "bb14890c-8981-5001-8a4c-77ea4601abb8",
           "characteristicId": "75059cf6-a23c-5612-80e6-c7f5031c9519",
           "fixed": true,
+          "required": false,
+          "vesselLengthApplicability": [
+            "under-10m",
+            "10-to-12m",
+            "over-12m"
+          ]
+        },
+        {
+          "id": "ebaba7cc-a5ca-580d-a3c7-7a4312baafb8",
+          "characteristicId": "f2021b83-8f94-55c2-8c37-f45a04f5a2a0",
+          "fixed": false,
           "required": false,
           "vesselLengthApplicability": [
             "under-10m",
@@ -1382,6 +2026,17 @@
             "10-to-12m",
             "over-12m"
           ]
+        },
+        {
+          "id": "c58e4b86-ab02-5fe0-84f9-ce2ebc0a4dd9",
+          "characteristicId": "f2021b83-8f94-55c2-8c37-f45a04f5a2a0",
+          "fixed": false,
+          "required": false,
+          "vesselLengthApplicability": [
+            "under-10m",
+            "10-to-12m",
+            "over-12m"
+          ]
         }
       ],
       "active": true
@@ -1408,6 +2063,17 @@
           "id": "4cb8b955-266a-5bdc-afd7-bfea6677ed06",
           "characteristicId": "75059cf6-a23c-5612-80e6-c7f5031c9519",
           "fixed": true,
+          "required": false,
+          "vesselLengthApplicability": [
+            "under-10m",
+            "10-to-12m",
+            "over-12m"
+          ]
+        },
+        {
+          "id": "56ffdea7-ac5b-5e0c-b2c7-ab33e0443003",
+          "characteristicId": "f2021b83-8f94-55c2-8c37-f45a04f5a2a0",
+          "fixed": false,
           "required": false,
           "vesselLengthApplicability": [
             "under-10m",
@@ -1467,6 +2133,17 @@
             "10-to-12m",
             "over-12m"
           ]
+        },
+        {
+          "id": "3375a161-dada-58e9-b7c8-5c678071829e",
+          "characteristicId": "f2021b83-8f94-55c2-8c37-f45a04f5a2a0",
+          "fixed": false,
+          "required": false,
+          "vesselLengthApplicability": [
+            "under-10m",
+            "10-to-12m",
+            "over-12m"
+          ]
         }
       ],
       "active": true
@@ -1504,6 +2181,17 @@
           "id": "e5539778-c130-58ef-a7cb-a35736791067",
           "characteristicId": "3ec8712d-82a2-5520-bc06-b7cccabb34d4",
           "fixed": true,
+          "required": false,
+          "vesselLengthApplicability": [
+            "under-10m",
+            "10-to-12m",
+            "over-12m"
+          ]
+        },
+        {
+          "id": "0c6a24ef-4e71-5d7a-b2da-40176a8b1d3f",
+          "characteristicId": "f2021b83-8f94-55c2-8c37-f45a04f5a2a0",
+          "fixed": false,
           "required": false,
           "vesselLengthApplicability": [
             "under-10m",
@@ -1561,6 +2249,17 @@
           "vesselLengthApplicability": [
             "under-10m"
           ]
+        },
+        {
+          "id": "6ef19c1c-98dc-5ac5-8cbc-cddcea567ef1",
+          "characteristicId": "f2021b83-8f94-55c2-8c37-f45a04f5a2a0",
+          "fixed": false,
+          "required": false,
+          "vesselLengthApplicability": [
+            "under-10m",
+            "10-to-12m",
+            "over-12m"
+          ]
         }
       ],
       "active": true
@@ -1606,6 +2305,17 @@
           "id": "21a52ad4-dd62-5e13-8c46-ef1066403c9b",
           "characteristicId": "75059cf6-a23c-5612-80e6-c7f5031c9519",
           "fixed": true,
+          "required": false,
+          "vesselLengthApplicability": [
+            "under-10m",
+            "10-to-12m",
+            "over-12m"
+          ]
+        },
+        {
+          "id": "55de2dc7-b09c-5b07-8d47-4a33c99553f1",
+          "characteristicId": "f2021b83-8f94-55c2-8c37-f45a04f5a2a0",
+          "fixed": false,
           "required": false,
           "vesselLengthApplicability": [
             "under-10m",

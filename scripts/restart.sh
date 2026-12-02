@@ -5,6 +5,7 @@
 # Usage:
 #   scripts/restart rd   # restart mmo-cr-reference-data-service
 #   scripts/restart cr   # restart mmo-cr-catch-recording-service
+#   scripts/restart up   # restart mmo-cr-user-profile-service
 
 set -euo pipefail
 
@@ -12,10 +13,11 @@ SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 REPO_ROOT="$(cd "${SCRIPT_DIR}/.." && pwd)"
 
 usage() {
-  echo "Usage: $(basename "$0") <rd|cr>"
+  echo "Usage: $(basename "$0") <rd|cr|up>"
   echo
   echo "  rd   Restart mmo-cr-reference-data-service"
   echo "  cr   Restart mmo-cr-catch-recording-service"
+  echo "  up   Restart mmo-cr-user-profile-service"
   exit 1
 }
 
@@ -29,6 +31,9 @@ case "$1" in
     ;;
   cr)
     SERVICE="mmo-cr-catch-recording-service"
+    ;;
+  up)
+    SERVICE="mmo-cr-user-profile-service"
     ;;
   *)
     echo "Error: unknown parameter '$1'" >&2
