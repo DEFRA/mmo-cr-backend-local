@@ -382,7 +382,9 @@ do_Amend() {
   response=$(curl -s -X POST "$CR_URL/v1/catch-records/$CATCH_RECORD_ID/edit-start" \
     -H "Authorization: $TOKEN" \
     -H "If-Match: $VERSION" \
-    -H "Idempotency-Key: $(uuidgen)")
+    -H "Idempotency-Key: $(uuidgen)" \
+    -H "Content-Type: application/json" \
+    -d "{\"amendmentReason\":\"${AMEND_REASON:-Need to amend record}\"}")
   echo "$response" | print_json
   update_version_from "$response"
 }

@@ -1,9 +1,9 @@
 {
   "dataset": "gears",
-  "collectionId": "00000000-0000-4000-8000-000000000020",
+  "collectionId": "00000000-0000-4000-8000-000000000030",
   "schemaVersion": "1.0",
-  "version": "gears-advanced-2",
-  "generatedAt": "2026-09-28T15:13:56Z",
+  "version": "gears-advanced-3",
+  "generatedAt": "2026-12-02T15:13:56Z",
   "itemCount": 39,
   "categories": [
     {
@@ -128,83 +128,59 @@
     },
     {
       "id": "f2021b83-8f94-55c2-8c37-f45a04f5a2a0",
-      "key": "number-of-times-gear-shot",
-      "code": "NEW",
+      "code": "GS",
       "name": "Number of times gear was shot on the trip",
-      "welshName": "Sawl gwaith defnyddiwyd yr offer yn ystod y daith",
       "dataType": "number",
-      "unit": "count",
-      "gearType": "mobile"
+      "unit": "count"
     },
     {
       "id": "3f1bf142-9d53-573c-bf8b-92db0431d531",
-      "key": "total-length-of-nets-hauled-during-trip",
-      "code": "GM",
+      "code": "GL",
       "name": "Total length of nets hauled during the trip (m)",
-      "welshName": "Cyfanswm hyd y rhwydi a dynnwyd yn ystod y daith",
       "dataType": "number",
-      "unit": "m",
-      "gearType": "static"
+      "unit": "m"
     },
     {
       "id": "2ab6487e-b8bc-5eaa-96b4-081e008ff0a8",
-      "key": "total-length-of-nets-set-end-of-trip",
-      "code": "NEW",
+      "code": "NNL",
       "name": "Total length of nets left in the water at the end of the trip (m)",
-      "welshName": "Cyfanswm hyd y rhwydi a adawyd yn y dŵr ar ddiwedd y daith",
       "dataType": "number",
-      "unit": "m",
-      "gearType": "static"
+      "unit": "m"
     },
     {
       "id": "9cdb2ba4-017a-57c0-87ab-d431c37f87d0",
-      "key": "total-number-of-pots-hauled-during-trip",
-      "code": "GN",
+      "code": "NP",
       "name": "Total number of pots or traps hauled during the trip",
-      "welshName": "Nodwch gyfanswm y potiau neu’r trapiau a dynnwyd yn ystod y daith",
       "dataType": "number",
-      "unit": "count",
-      "gearType": "static"
+      "unit": "count"
     },
     {
       "id": "04a6ac4c-bd3f-5785-b063-b6c8f97c62fd",
-      "key": "total-number-of-pots-set-end-of-trip",
-      "code": "NEW",
+      "code": "NPL",
       "name": "Total number of pots or traps left in the water at the end of the trip",
-      "welshName": "Nodwch gyfanswm y potiau neu’r trapiau a adawyd yn y dŵr ar ddiwedd y daith",
       "dataType": "number",
-      "unit": "count",
-      "gearType": "static"
+      "unit": "count"
     },
     {
       "id": "16a48c8b-00b8-53a5-9614-4662a69be659",
-      "key": "total-number-of-rods-used-during-trip",
-      "code": "NI",
+      "code": "NR",
       "name": "Number of rods and lines used on the trip",
-      "welshName": "Nifer y rhodenni a llinellau a ddefnyddiwyd ar y daith",
       "dataType": "number",
-      "unit": "count",
-      "gearType": "mobile"
+      "unit": "count"
     },
     {
       "id": "faa23c0d-56ec-52d9-a869-c8212e3efc2f",
-      "key": "total-number-of-hooks-hauled-during-trip",
-      "code": "GN",
+      "code": "NH",
       "name": "Total number of hooks hauled during the trip",
-      "welshName": "Cyfanswm y bachau a dynnwyd yn ystod y daith",
       "dataType": "number",
-      "unit": "count",
-      "gearType": "static"
+      "unit": "count"
     },
     {
       "id": "a8abdc89-ea56-5543-81d8-10d88993bd44",
-      "key": "total-number-of-hooks-set-end-of-trip",
       "code": "NEW",
       "name": "Total number of hooks left in the water at the end of the trip",
-      "welshName": "Cyfanswm y bachau a adawyd yn y dŵr ar ddiwedd y daith",
       "dataType": "number",
-      "unit": "count",
-      "gearType": "static"
+      "unit": "count"
     }
   ],
   "items": [
@@ -212,7 +188,7 @@
       "id": "5DE20BFB-7F04-4534-9343-B9A2DA654EAB",
       "code": "DRB",
       "name": "Dredge",
-      "type": "mobile",
+      "type": "MOBILE",
       "categoryId": "b65c769f-cb50-5daf-ab00-a44b8a45239b",
       "pairFishing": false,
       "applicableCharacteristics": [
@@ -255,7 +231,7 @@
       "id": "760899B0-7690-463B-820C-8BC064FDE0A9",
       "code": "FIX",
       "name": "Traps (not specified)",
-      "type": "static",
+      "type": "STATIC",
       "categoryId": "410a9302-2d19-5645-a438-29dd06a01edc",
       "pairFishing": false,
       "applicableCharacteristics": [
@@ -288,7 +264,7 @@
       "id": "017B6806-1E00-48BB-993E-6A955BAAE81B",
       "code": "FPO",
       "name": "Pots",
-      "type": "static",
+      "type": "STATIC",
       "categoryId": "410a9302-2d19-5645-a438-29dd06a01edc",
       "pairFishing": false,
       "applicableCharacteristics": [
@@ -331,7 +307,7 @@
       "id": "1FFB8293-2EAB-4CFE-A4CF-A7A402ADE8C6",
       "code": "GN",
       "name": "Gillnets (not specified)",
-      "type": "static",
+      "type": "STATIC",
       "categoryId": "046ef559-7f82-5f5d-9df3-d1b7c5c1bec5",
       "pairFishing": false,
       "applicableCharacteristics": [
@@ -425,7 +401,7 @@
       "id": "303ADA62-24E8-48DD-B443-D33A8E2A29AF",
       "code": "GNC",
       "name": "Gillnets (circling)",
-      "type": "static",
+      "type": "STATIC",
       "categoryId": "046ef559-7f82-5f5d-9df3-d1b7c5c1bec5",
       "pairFishing": false,
       "applicableCharacteristics": [
@@ -519,7 +495,7 @@
       "id": "2C361BD5-6A54-4926-863A-BAE5352A051D",
       "code": "GND",
       "name": "Gillnets (drift)",
-      "type": "static",
+      "type": "STATIC",
       "categoryId": "046ef559-7f82-5f5d-9df3-d1b7c5c1bec5",
       "pairFishing": false,
       "applicableCharacteristics": [
@@ -613,7 +589,7 @@
       "id": "56898504-9420-4C17-8D4B-2CBB4D875E58",
       "code": "GNS",
       "name": "Gillnets anchored (set)",
-      "type": "static",
+      "type": "STATIC",
       "categoryId": "046ef559-7f82-5f5d-9df3-d1b7c5c1bec5",
       "pairFishing": false,
       "applicableCharacteristics": [
@@ -707,7 +683,7 @@
       "id": "5EA149E4-DC3B-45B1-896E-DC110457FA1D",
       "code": "GTN",
       "name": "Combined gillnets-trammel nets",
-      "type": "static",
+      "type": "STATIC",
       "categoryId": "046ef559-7f82-5f5d-9df3-d1b7c5c1bec5",
       "pairFishing": false,
       "applicableCharacteristics": [
@@ -801,7 +777,7 @@
       "id": "5839208F-99C3-4CCE-B5D8-79129AC53D15",
       "code": "GTR",
       "name": "Trammel net",
-      "type": "static",
+      "type": "STATIC",
       "categoryId": "046ef559-7f82-5f5d-9df3-d1b7c5c1bec5",
       "pairFishing": false,
       "applicableCharacteristics": [
@@ -895,7 +871,7 @@
       "id": "2F091DEF-FD4F-425E-B5E9-8C1E7EF4F951",
       "code": "HMD",
       "name": "Mechanised dredges",
-      "type": "other",
+      "type": "OTHER",
       "categoryId": "edafe6c9-2ad3-5973-a35e-84fe154fdc83",
       "pairFishing": false,
       "applicableCharacteristics": [],
@@ -905,7 +881,7 @@
       "id": "CDE455ED-2120-436A-894B-C713494F2D7D",
       "code": "LA",
       "name": "Without purse lines (lampara)",
-      "type": "mobile",
+      "type": "MOBILE",
       "categoryId": "18219d9f-e96a-592a-aa5d-5db6e2b9b3b0",
       "pairFishing": false,
       "applicableCharacteristics": [
@@ -958,7 +934,7 @@
       "id": "75854706-098A-4BC6-85CE-443ABC01821F",
       "code": "LHM",
       "name": "Handlines and pole lines (mechanised)",
-      "type": "mobile",
+      "type": "MOBILE",
       "categoryId": "688bfa38-2c61-54e2-904f-8cb5453f2b41",
       "pairFishing": false,
       "applicableCharacteristics": [
@@ -1022,7 +998,7 @@
       "id": "69C7361B-DFE6-4774-99AD-366161E62EE7",
       "code": "LHP",
       "name": "Handlines and pole lines (hand operated)",
-      "type": "mobile",
+      "type": "MOBILE",
       "categoryId": "688bfa38-2c61-54e2-904f-8cb5453f2b41",
       "pairFishing": false,
       "applicableCharacteristics": [
@@ -1086,7 +1062,7 @@
       "id": "81D8A3DD-972B-4600-8C9F-55F8C457C44B",
       "code": "LL",
       "name": "Longlines not specified",
-      "type": "static",
+      "type": "STATIC",
       "categoryId": "688bfa38-2c61-54e2-904f-8cb5453f2b41",
       "pairFishing": false,
       "applicableCharacteristics": [
@@ -1150,7 +1126,7 @@
       "id": "B6FD80C6-28F5-459F-8A62-68942971D8DB",
       "code": "LLD",
       "name": "Drifting longlines",
-      "type": "static",
+      "type": "STATIC",
       "categoryId": "688bfa38-2c61-54e2-904f-8cb5453f2b41",
       "pairFishing": false,
       "applicableCharacteristics": [
@@ -1214,7 +1190,7 @@
       "id": "C5864B44-C119-4303-9A6C-DEB2A3D24091",
       "code": "LLS",
       "name": "Set longlines",
-      "type": "static",
+      "type": "STATIC",
       "categoryId": "688bfa38-2c61-54e2-904f-8cb5453f2b41",
       "pairFishing": false,
       "applicableCharacteristics": [
@@ -1278,7 +1254,7 @@
       "id": "1A82A58F-6BC6-4585-9D6E-4628D6B9830D",
       "code": "LTL",
       "name": "Trolling lines",
-      "type": "static",
+      "type": "STATIC",
       "categoryId": "688bfa38-2c61-54e2-904f-8cb5453f2b41",
       "pairFishing": false,
       "applicableCharacteristics": [
@@ -1322,7 +1298,7 @@
       "id": "807322A6-011C-4FFB-A663-D983938C4D91",
       "code": "LX",
       "name": "Hooks and lines (not specified)",
-      "type": "static",
+      "type": "STATIC",
       "categoryId": "688bfa38-2c61-54e2-904f-8cb5453f2b41",
       "pairFishing": false,
       "applicableCharacteristics": [
@@ -1366,7 +1342,7 @@
       "id": "E27DA57C-EE54-43C2-A2A7-EBC08FDDE907",
       "code": "MIS",
       "name": "Miscellaneous gear (diving)",
-      "type": "other",
+      "type": "OTHER",
       "categoryId": "5185b6e0-ebb7-52be-8504-8d5011404f48",
       "pairFishing": false,
       "applicableCharacteristics": [],
@@ -1376,7 +1352,7 @@
       "id": "0EAD768E-9F63-4B89-9483-F37BEFC4193B",
       "code": "NK",
       "name": "Gear not known or not specified",
-      "type": "other",
+      "type": "OTHER",
       "categoryId": "c2fc3c47-37c4-5b19-bef6-8d3333acb373",
       "pairFishing": false,
       "applicableCharacteristics": [],
@@ -1386,7 +1362,7 @@
       "id": "4FA56E2B-338C-4324-83AB-4C9917CDAB60",
       "code": "OTB",
       "name": "Bottom otter trawl",
-      "type": "mobile",
+      "type": "MOBILE",
       "categoryId": "c291ebe0-05fd-527c-94ca-bcc022631621",
       "pairFishing": false,
       "applicableCharacteristics": [
@@ -1450,7 +1426,7 @@
       "id": "EBDD5F73-81A2-48B1-A9A2-F516913FE9C1",
       "code": "OTM",
       "name": "Mid-water otter trawl",
-      "type": "mobile",
+      "type": "MOBILE",
       "categoryId": "c291ebe0-05fd-527c-94ca-bcc022631621",
       "pairFishing": false,
       "applicableCharacteristics": [
@@ -1504,7 +1480,7 @@
       "id": "BBAD0A52-FE96-43FC-A428-C20CDCC1C058",
       "code": "OTT",
       "name": "Otter twin trawls",
-      "type": "mobile",
+      "type": "MOBILE",
       "categoryId": "c291ebe0-05fd-527c-94ca-bcc022631621",
       "pairFishing": false,
       "applicableCharacteristics": [
@@ -1557,7 +1533,7 @@
       "id": "576B322C-6A0A-4CCB-8AD2-70363474B0B4",
       "code": "PS",
       "name": "Purse seine",
-      "type": "mobile",
+      "type": "MOBILE",
       "categoryId": "18219d9f-e96a-592a-aa5d-5db6e2b9b3b0",
       "pairFishing": false,
       "applicableCharacteristics": [
@@ -1610,7 +1586,7 @@
       "id": "0CF41F76-BA98-4A9E-884A-DDBFFAEEC26A",
       "code": "PS1",
       "name": "One boat operated purse seine",
-      "type": "mobile",
+      "type": "MOBILE",
       "categoryId": "18219d9f-e96a-592a-aa5d-5db6e2b9b3b0",
       "pairFishing": false,
       "applicableCharacteristics": [
@@ -1663,7 +1639,7 @@
       "id": "D1A3B668-8E4A-4B5F-92FF-89B328974249",
       "code": "PS2",
       "name": "Two boat operated purse seine",
-      "type": "mobile",
+      "type": "MOBILE",
       "categoryId": "18219d9f-e96a-592a-aa5d-5db6e2b9b3b0",
       "pairFishing": true,
       "applicableCharacteristics": [
@@ -1716,7 +1692,7 @@
       "id": "66A051A5-DD6E-40C0-856F-2BC90328C46D",
       "code": "PTB",
       "name": "Bottom pair trawl",
-      "type": "mobile",
+      "type": "MOBILE",
       "categoryId": "c291ebe0-05fd-527c-94ca-bcc022631621",
       "pairFishing": true,
       "applicableCharacteristics": [
@@ -1778,7 +1754,7 @@
       "id": "F67885C7-ADA3-489C-8E38-1F506DEEE92B",
       "code": "PTM",
       "name": "Mid-water pair trawl",
-      "type": "mobile",
+      "type": "MOBILE",
       "categoryId": "c291ebe0-05fd-527c-94ca-bcc022631621",
       "pairFishing": true,
       "applicableCharacteristics": [
@@ -1830,7 +1806,7 @@
       "id": "6CBD453D-F580-4BEA-818F-BB6F6AEDDB7C",
       "code": "RG",
       "name": "Recreational gear",
-      "type": "mobile",
+      "type": "MOBILE",
       "categoryId": "02f467be-328e-516f-a6fa-5f92ab0138d0",
       "pairFishing": false,
       "applicableCharacteristics": [],
@@ -1840,7 +1816,7 @@
       "id": "9FBDE098-58BB-42EB-A215-06DFF036A172",
       "code": "SDN",
       "name": "Danish anchor seine",
-      "type": "mobile",
+      "type": "MOBILE",
       "categoryId": "e474d943-358a-5d69-a258-009d4ddc74f8",
       "pairFishing": false,
       "applicableCharacteristics": [
@@ -1883,7 +1859,7 @@
       "id": "D9E8C479-CB64-484B-9612-BFEB5C74C979",
       "code": "SPR",
       "name": "Scottish pair seine (fly dragging)",
-      "type": "mobile",
+      "type": "MOBILE",
       "categoryId": "e474d943-358a-5d69-a258-009d4ddc74f8",
       "pairFishing": true,
       "applicableCharacteristics": [
@@ -1926,7 +1902,7 @@
       "id": "F75E11E9-B008-40A4-B35A-FBA14C0A9A32",
       "code": "SSC",
       "name": "Scottish seine (fly dragging)",
-      "type": "mobile",
+      "type": "MOBILE",
       "categoryId": "e474d943-358a-5d69-a258-009d4ddc74f8",
       "pairFishing": false,
       "applicableCharacteristics": [
@@ -1969,7 +1945,7 @@
       "id": "ABF074F7-A4CA-4415-8ACA-5DD0163ECB5F",
       "code": "SUX",
       "name": "Surrounding nets (Ring Net)",
-      "type": "mobile",
+      "type": "MOBILE",
       "categoryId": "18219d9f-e96a-592a-aa5d-5db6e2b9b3b0",
       "pairFishing": false,
       "applicableCharacteristics": [
@@ -2002,7 +1978,7 @@
       "id": "E8686478-1770-416F-B081-ECF3CCDE19FB",
       "code": "SV",
       "name": "Boat or vessel seine",
-      "type": "mobile",
+      "type": "MOBILE",
       "categoryId": "e474d943-358a-5d69-a258-009d4ddc74f8",
       "pairFishing": false,
       "applicableCharacteristics": [
@@ -2045,7 +2021,7 @@
       "id": "E3896789-FB4F-4283-8919-07FC5AA1190E",
       "code": "SX",
       "name": "Seine nets (not specified)",
-      "type": "mobile",
+      "type": "MOBILE",
       "categoryId": "e474d943-358a-5d69-a258-009d4ddc74f8",
       "pairFishing": false,
       "applicableCharacteristics": [
@@ -2088,7 +2064,7 @@
       "id": "02C4C0EA-F36F-4517-892B-3C9F9798A9CF",
       "code": "TB",
       "name": "Bottom trawls (not specified)",
-      "type": "mobile",
+      "type": "MOBILE",
       "categoryId": "c291ebe0-05fd-527c-94ca-bcc022631621",
       "pairFishing": false,
       "applicableCharacteristics": [
@@ -2152,7 +2128,7 @@
       "id": "F3C85F59-1196-43DA-B74B-909F7D7BE451",
       "code": "TBB",
       "name": "Beam trawl",
-      "type": "mobile",
+      "type": "MOBILE",
       "categoryId": "c291ebe0-05fd-527c-94ca-bcc022631621",
       "pairFishing": false,
       "applicableCharacteristics": [
@@ -2206,7 +2182,7 @@
       "id": "F41C6B6A-DD02-436F-80C4-12D46459E446",
       "code": "TBN",
       "name": "Nephrops trawls",
-      "type": "mobile",
+      "type": "MOBILE",
       "categoryId": "c291ebe0-05fd-527c-94ca-bcc022631621",
       "pairFishing": false,
       "applicableCharacteristics": [
@@ -2268,7 +2244,7 @@
       "id": "6BC93FA8-6905-421E-A945-74128B05DD1E",
       "code": "TBS",
       "name": "Shrimp trawls",
-      "type": "mobile",
+      "type": "MOBILE",
       "categoryId": "c291ebe0-05fd-527c-94ca-bcc022631621",
       "pairFishing": false,
       "applicableCharacteristics": [
