@@ -9,23 +9,27 @@
 # Note: run with `source` (or `.`) if you want TOKEN exported into your
 # current shell; running it normally will only export it for this script.
 
-set -uo pipefail
+if [[ -n "${ZSH_VERSION:-}" ]]; then
+  # zsh has no BASH_SOURCE; eval keeps this line from breaking bash parsing
+  eval 'SCRIPT_PATH="${(%):-%x}"'
+else
+  SCRIPT_PATH="${BASH_SOURCE[0]}"
+fi
+SCRIPT_DIR="$(cd "$(dirname "$SCRIPT_PATH")" && pwd)"
 
-SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+ENTRA_USER="${1:-}"
+ENTRA_PASS="${2:-}"
 
-USERNAME="${1:-}"
-PASSWORD="${2:-}"
-
-if [[ -z "$USERNAME" || -z "$PASSWORD" ]]; then
+if [[ -z "$ENTRA_USER" || -z "$ENTRA_PASS" ]]; then
   echo "Usage: $0 <username> <password>" >&2
   return 1 2>/dev/null || exit 1
 fi
 
-SIGNIN_OUTPUT="$("$SCRIPT_DIR/entraSign-in.sh" "$USERNAME" "$PASSWORD")"
+SIGNIN_OUTPUT="$("$SCRIPT_DIR/entraSign-in.sh" "$ENTRA_USER" "$ENTRA_PASS")"
 SIGNIN_STATUS=$?
 
 if [[ $SIGNIN_STATUS -ne 0 ]]; then
-  echo "Error: sign-in failed for $USERNAME" >&2
+  echo "Error: sign-in failed for $ENTRA_USER" >&2
   echo "$SIGNIN_OUTPUT" >&2
   return 1 2>/dev/null || exit 1
 fi

@@ -23,6 +23,7 @@
 #   SaveMob       Complete mobile replacement (PUT)
 #   Submit        Lifecycle transitions and submission artifacts, up to retrieving
 #                 an immutable artifact body (json/pdf) as an attachment download
+#   PdfDownload   Download the submission PDF for $CATCH_RECORD_ID to receipt.pdf
 #   Amend         Start an in-place amendment (SUBMITTED/COMPLETE -> DRAFT)
 #   FavAddGears      Add a favourite gear
 #   FavListGears     List favourite gears
@@ -376,6 +377,13 @@ do_Submit() {
     -o receipt.pdf
 }
 
+do_PdfDownload() {
+  echo "# Download the PDF CR ($CATCH_RECORD_ID submission version ${1:-1}) to catchRecord.pdf"
+  curl -s "$CR_URL/v1/catch-records/$CATCH_RECORD_ID/submissions/${1:-1}/pdf" \
+    -H "Authorization: $TOKEN" \
+    -o catchRecord.pdf
+}
+
 do_Amend() {
   echo "# Start an in-place amendment (SUBMITTED/COMPLETE -> DRAFT)"
   local response
@@ -546,6 +554,7 @@ case "$ACTION" in
   SaveWeb)      do_SaveWeb ;;
   SaveMob)      do_SaveMob ;;
   Submit)       do_Submit ;;
+  PdfDownload)  do_PdfDownload ;;
   Amend)        do_Amend ;;
   FavAddGears)     do_FavAddGears ;;
   FavListGears)    do_FavListGears ;;
