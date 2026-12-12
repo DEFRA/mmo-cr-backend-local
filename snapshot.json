@@ -1,1 +1,89 @@
-{"statusCode":404,"code":"CATCH_ARTIFACT_NOT_FOUND","message":"The requested submission artifact could not be found.","correlationId":"a1096cf498fde4b07311f61d7e436622"}
+{
+  "id": "c663952a-e9b2-41e2-bd5a-850da19283be",
+  "schemaVersion": 1,
+  "catchRecordReference": "GBR-BM45-121226-010001",
+  "ownerUserId": "77964ce1-f9f4-4616-9ef3-30436204747d",
+  "status": "SUBMITTED",
+  "numberOfSubmissions": 1,
+  "hasUnsubmittedChanges": false,
+  "createdAt": "2026-12-12T01:00:01.163Z",
+  "createdBy": "77964ce1-f9f4-4616-9ef3-30436204747d",
+  "updatedAt": "2026-12-12T01:00:37.108Z",
+  "updatedBy": "77964ce1-f9f4-4616-9ef3-30436204747d",
+  "submittedAt": "2026-12-12T01:00:37.108Z",
+  "submittedBy": "77964ce1-f9f4-4616-9ef3-30436204747d",
+  "completedAt": null,
+  "completedBy": null,
+  "vessel": {
+    "id": "00000000-0000-4000-8000-000000000012",
+    "rssSnapshot": "BM45",
+    "nameSnapshot": "SEA SPRAY",
+    "externalMarkSnapshot": "BM45",
+    "lengthOverallMetresSnapshot": 11.2
+  },
+  "trip": {
+    "startedAndFinishedToday": true,
+    "departurePort": {
+      "id": "4e9d942b-ca2e-4983-a38d-6fdfc960ef88",
+      "codeSnapshot": "GBVEN",
+      "nameSnapshot": "Ventnor"
+    },
+    "returnPort": {
+      "id": "4e9d942b-ca2e-4983-a38d-6fdfc960ef88",
+      "codeSnapshot": "GBVEN",
+      "nameSnapshot": "Ventnor"
+    },
+    "dateStarted": "2026-12-12",
+    "dateEnded": "2026-12-12"
+  },
+  "pairFishing": {
+    "enabled": false,
+    "pairVessel": null,
+    "pairSkipperName": null
+  },
+  "gears": [
+    {
+      "associationId": "e88f1e84-c88f-469d-a3ec-2bd1c5b5dfb3",
+      "gear": {
+        "id": "F3C85F59-1196-43DA-B74B-909F7D7BE451",
+        "codeSnapshot": "TBB",
+        "nameSnapshot": "Beam trawl"
+      },
+      "characteristics": [
+        {
+          "characteristicId": "75059cf6-a23c-5612-80e6-c7f5031c9519",
+          "value": 9,
+          "nameSnapshot": "Mesh size",
+          "unitSnapshot": "mm"
+        }
+      ],
+      "statisticalArea": {
+        "id": "50640",
+        "codeSnapshot": "52F26",
+        "nameSnapshot": "52F2"
+      },
+      "speciesCaught": [
+        {
+          "id": "F7C56C89-DC86-490E-82AB-637BB1B40F0C",
+          "faoCodeSnapshot": "COD",
+          "nameSnapshot": "Atlantic cod",
+          "weightAboveMinimumKg": 120.5,
+          "weightBelowMinimumKg": 4,
+          "weightLegallyDiscardedKg": null,
+          "weightPrecision": "oneDecimalPlace"
+        }
+      ]
+    }
+  ],
+  "speciesNotLanded": [
+    {
+      "id": "F7C56C89-DC86-490E-82AB-637BB1B40F0C",
+      "faoCodeSnapshot": "COD",
+      "nameSnapshot": "Atlantic cod",
+      "weightAboveMinimumKg": null,
+      "weightBelowMinimumKg": 2.5,
+      "weightLegallyDiscardedKg": null,
+      "weightPrecision": "oneDecimalPlace"
+    }
+  ]
+}
