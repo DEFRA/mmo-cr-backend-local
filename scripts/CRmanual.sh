@@ -4,7 +4,8 @@
 # docs/running-locally-with-docker-compose.md (mmo-cr-catch-recording-service).
 #
 # Usage:
-#   scripts/CRmanual.sh <Action>
+#   scripts/CRmanual.sh <Action> [submission-version]
+#   (the optional submission-version is only used by PdfDownload; default 1)
 #
 # Actions:
 #   Health        Health probe
@@ -23,7 +24,8 @@
 #   SaveMob       Complete mobile replacement (PUT)
 #   Submit        Lifecycle transitions and submission artifacts, up to retrieving
 #                 an immutable artifact body (json/pdf) as an attachment download
-#   PdfDownload   Download the submission PDF for $CATCH_RECORD_ID to receipt.pdf
+#   PdfDownload [N]  Download submission version N (default 1) of the PDF for
+#                 $CATCH_RECORD_ID to catchRecord.pdf
 #   Amend         Start an in-place amendment (SUBMITTED/COMPLETE -> DRAFT)
 #   FavAddGears      Add a favourite gear
 #   FavListGears     List favourite gears
@@ -88,15 +90,26 @@ save_state() {
 : "${SKIPPER_ID:=}"
 
 usage() {
-  sed -n '2,46p' "$0" | sed 's/^# \{0,1\}//'
+  sed -n '2,48p' "$0" | sed 's/^# \{0,1\}//'
   exit 1
 }
 
-if [ "$#" -ne 1 ]; then
+if [ "$#" -lt 1 ] || [ "$#" -gt 2 ]; then
   usage
 fi
 
 ACTION="$1"
+ARG2="${2:-}"
+if [ -n "$ARG2" ]; then
+  if [ "$ACTION" != "PdfDownload" ]; then
+    echo "Error: '$ACTION' does not accept an extra parameter" >&2
+    usage
+  fi
+  if ! [[ "$ARG2" =~ ^[1-9][0-9]*$ ]]; then
+    echo "Error: submission version must be a positive integer" >&2
+    usage
+  fi
+fi
 
 # ---- Individual actions -----------------------------------------------------
 
@@ -554,7 +567,7 @@ case "$ACTION" in
   SaveWeb)      do_SaveWeb ;;
   SaveMob)      do_SaveMob ;;
   Submit)       do_Submit ;;
-  PdfDownload)  do_PdfDownload ;;
+  PdfDownload)  do_PdfDownload "$ARG2" ;;
   Amend)        do_Amend ;;
   FavAddGears)     do_FavAddGears ;;
   FavListGears)    do_FavListGears ;;
