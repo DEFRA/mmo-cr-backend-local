@@ -11,3 +11,6 @@ coverage
 .env
 design
 scripts/.CRmanual.state
+
+# Local clones of backend services (see scripts/install.sh)
+mmo-cr-*/
