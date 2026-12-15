@@ -2,7 +2,7 @@
   "dataset": "vessels",
   "collectionId": "00000000-0000-4000-8000-000000000010",
   "schemaVersion": "1.0",
-  "version": "local-seed-2",
+  "version": "mock-data-2026-12-15",
   "generatedAt": "2026-01-01T00:00:00Z",
   "itemCount": 3,
   "items": [
@@ -18,6 +18,8 @@
         "externalMark": "PH1234",
         "registrationNumber": "PH1234"
       },
+      "administration": "England",
+      "adminPort": { "code": "GBPLY" },
       "typeCode": "FISHING",
       "registrationCountryCode": "GBR",
       "lengthOverallMetres": 8.74,
@@ -37,6 +39,8 @@
         "externalMark": "BM45",
         "registrationNumber": "BM45"
       },
+      "administration": "England",
+      "adminPort": { "code": "GBBRX" },
       "typeCode": "FISHING",
       "registrationCountryCode": "GBR",
       "lengthOverallMetres": 11.2,
@@ -56,6 +60,8 @@
         "externalMark": "LT99",
         "registrationNumber": "LT99"
       },
+      "administration": "England",
+      "adminPort": { "code": "GBFXT" },
       "typeCode": "FISHING",
       "registrationCountryCode": "GBR",
       "lengthOverallMetres": 14.5,

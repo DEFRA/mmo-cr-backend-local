@@ -79,7 +79,7 @@ for file in "$DATA_DIR"/*.json "$DATA_DIR"/*.geojson; do
   echo "Uploading $file -> dataset=$dataset schemaVersion=$schema_version version=$version (content-type=$content_type)"
 
   curl -s -X PUT "$BASE_URL/api/v1/reference-data/$dataset" \
-    -H "Authorization: Bearer $WRITE_TOKEN" \
+    -H "Authorization: $WRITE_TOKEN" \
     -F "file=@${file};type=${content_type}" \
     -F "schemaVersion=${schema_version}" \
     -F "version=${version}" | jq
